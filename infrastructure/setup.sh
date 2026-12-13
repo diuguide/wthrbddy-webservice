@@ -23,6 +23,8 @@ for account_email in "$CI_ACCOUNT" "$DEPLOY_ACCOUNT"; do
   gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:${account_email}" --role=roles/logging.logWriter --condition=None --quiet --format=none
 done
 gcloud storage buckets add-iam-policy-binding "gs://${BUILD_BUCKET}" --member="serviceAccount:${CI_ACCOUNT}" --role=roles/storage.objectCreator --quiet --format=none
+gcloud storage buckets add-iam-policy-binding "gs://${BUILD_BUCKET}" --member="serviceAccount:${CI_ACCOUNT}" --role=roles/storage.objectViewer --quiet --format=none
+gcloud storage buckets add-iam-policy-binding "gs://${BUILD_BUCKET}" --member="serviceAccount:${CI_ACCOUNT}" --role=roles/storage.legacyBucketReader --quiet --format=none
 gcloud storage buckets add-iam-policy-binding "gs://${BUILD_BUCKET}" --member="serviceAccount:${DEPLOY_ACCOUNT}" --role=roles/storage.objectAdmin --quiet --format=none
 
 for role_name in roles/appengine.deployer roles/appengine.serviceAdmin roles/cloudbuild.builds.editor roles/artifactregistry.writer; do

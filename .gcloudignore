@@ -15,3 +15,6 @@
 
 # Target directory for maven builds
 target/
+__pycache__/
+*.py[cod]
+.venv/
