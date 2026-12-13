@@ -13,8 +13,9 @@ steps:
     entrypoint: python
     args: [-m, unittest, discover, -s, tests, -v]
   - id: deploy-and-verify
-    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
-    entrypoint: python3
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk@sha256:ee96387b86bf280bb162214ba5a6dbede1c8e612dc3631dabd8ecadeffc1f382 # slim
+    # Current Cloud SDK images provide bundled Python, not a system python3.
+    entrypoint: /usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/python3
     args:
       - tools/deploy_appengine.py
       - --project=$PROJECT_ID
