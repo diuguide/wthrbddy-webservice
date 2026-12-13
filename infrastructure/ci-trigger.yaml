@@ -1,0 +1,11 @@
+name: wthrbddy-ws-ci
+description: Verify pull requests without deployment permissions
+github:
+  owner: diuguide
+  name: wthrbddy-webservice
+  pullRequest:
+    branch: ^main$
+    commentControl: COMMENTS_ENABLED_FOR_EXTERNAL_CONTRIBUTORS_ONLY
+filename: cloudbuild.ci.yaml
+serviceAccount: projects/intense-idea-281222/serviceAccounts/wthrbddy-ci@intense-idea-281222.iam.gserviceaccount.com
+includeBuildLogs: INCLUDE_BUILD_LOGS_WITH_STATUS

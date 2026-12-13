@@ -1,0 +1,13 @@
+name: wthrbddy-ws-publish
+description: Verify and smoke-test main before promoting App Engine traffic
+github:
+  owner: diuguide
+  name: wthrbddy-webservice
+  push:
+    branch: ^main$
+filename: cloudbuild.yaml
+serviceAccount: projects/intense-idea-281222/serviceAccounts/wthrbddy-deploy@intense-idea-281222.iam.gserviceaccount.com
+includeBuildLogs: INCLUDE_BUILD_LOGS_WITH_STATUS
+substitutions:
+  _PROMOTE: 'true'
+  _ARTIFACT_BUCKET: intense-idea-281222-wthrbddy-builds
