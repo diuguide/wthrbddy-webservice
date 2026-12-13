@@ -1,5 +1,8 @@
 # WeatherBuddy Webservice
 
+See [the pipeline guide](docs/pipeline.md) for automatic checks, Google Cloud
+deployment, previews and rollback.
+
 ## Tests
 
 - Run all tests:

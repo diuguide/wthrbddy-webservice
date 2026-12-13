@@ -1,0 +1,27 @@
+# This trigger uses a CI account with no App Engine deployment permissions.
+steps:
+  - id: verify
+    name: maven:3.9.6-eclipse-temurin-17
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        mvn --batch-mode --no-transfer-progress clean verify
+        tar -czf target/verification-reports.tar.gz -C target surefire-reports site/jacoco checkstyle-result.xml spotbugsXml.xml
+  - id: deployment-tool-tests
+    name: python:3.12-slim
+    entrypoint: python
+    args: [-m, unittest, discover, -s, tests, -v]
+
+artifacts:
+  objects:
+    location: gs://${_ARTIFACT_BUCKET}/builds/$BUILD_ID/
+    paths:
+      - target/verification-reports.tar.gz
+
+substitutions:
+  _ARTIFACT_BUCKET: intense-idea-281222-wthrbddy-builds
+
+timeout: 1200s
+options:
+  logging: CLOUD_LOGGING_ONLY

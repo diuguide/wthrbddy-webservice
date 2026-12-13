@@ -29,3 +29,7 @@ mvnw
 weatherBuddy.iml
 .idea/
 .vscode/
+
+# Pipeline tools and tests
+__pycache__/
+*.py[cod]
