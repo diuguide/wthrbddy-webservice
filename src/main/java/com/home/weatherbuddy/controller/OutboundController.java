@@ -23,8 +23,11 @@ public class OutboundController {
     @GetMapping(value = "/{id}")
     public String returnCurrentTime(@PathVariable("id") int station_id, Model model) {
         StationInstance currentWeather = outboundService.getStationInstanceById(station_id);
-        if (currentWeather != null && currentWeather.getTimestamp() != null) {
+        model.addAttribute("stationId", station_id);
+        if (currentWeather != null) {
             model.addAttribute("currentWeather", currentWeather);
+        }
+        if (currentWeather != null && currentWeather.getTimestamp() != null) {
             model.addAttribute("formattedTimestamp",
                     currentWeather.getTimestamp().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         }

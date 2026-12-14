@@ -81,7 +81,3 @@ manual cleanup; retain the current and rollback versions.
 Measurements currently live in instance memory. Deploys/restarts reset them and
 multiple instances don't share them. Rollback restores code and traffic, not
 measurements; real readings return when the station uploads again.
-
-The setup run validates a preview without promoting it because the deployed UI
-has newer changes than the repository's committed `main`. Commit those existing
-UI changes before the next production deployment.

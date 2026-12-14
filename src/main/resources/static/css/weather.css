@@ -1,0 +1,1035 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+:root {
+  color-scheme: dark;
+  --paper: #090d12;
+  --panel: #10171f;
+  --line: #26313d;
+  --ink: #e5edf4;
+  --muted: #8b9aab;
+  --cyan: #6bdfed;
+  --orange: #ffb577;
+  --mono: "IBM Plex Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding: clamp(16px, 8vh, 84px) 24px 24px;
+  background:
+    radial-gradient(ellipse at 50% 10%, #16283566, transparent 65%),
+    linear-gradient(#1e2c3825 1px, transparent 1px),
+    linear-gradient(90deg, #1e2c3825 1px, transparent 1px), var(--paper);
+  background-size:
+    auto,
+    40px 40px,
+    40px 40px,
+    auto;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+.shell {
+  max-width: 1100px;
+  margin: auto;
+  border: 1px solid #344351;
+  border-radius: 12px;
+  background: #0c1219;
+  box-shadow:
+    0 35px 100px #0008,
+    0 0 60px #60daef05;
+  overflow: hidden;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 65px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(100deg, #17212b, #101820);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+.brand-light {
+  font-weight: 400;
+  color: #afbdca;
+}
+.brand-dot {
+  margin-left: 10px;
+  color: var(--cyan);
+  font-weight: 400;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #6bdfed0c;
+  border: 1px solid #6bdfed44;
+  border-radius: 5px;
+  color: var(--cyan);
+  margin-right: 10px;
+}
+.brand-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.header-caption,
+.station-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+}
+.station-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 10px;
+  color: #afc4cc;
+  letter-spacing: 0.7px;
+}
+.badge-divider {
+  color: #465565;
+  margin: 0 3px;
+}
+.small-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px #6bdfed55;
+  flex-shrink: 0;
+}
+main {
+  padding: 22px 24px 0;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.view-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.view-index {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+  border-left: 2px solid var(--cyan);
+  background: linear-gradient(90deg, #6bdfed12, transparent);
+  padding: 14px 12px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+  font-weight: 400;
+  margin: 0 0 5px;
+}
+h1 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.2;
+}
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.unit-switch {
+  display: flex;
+  gap: 2px;
+  border: 1px solid var(--line);
+  background: #080e14;
+  border-radius: 5px;
+  padding: 3px;
+}
+.unit-switch button {
+  font-family: var(--mono);
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--muted);
+  padding: 7px 11px;
+  font-size: 11px;
+}
+.unit-switch button[aria-pressed="true"] {
+  background: #213744;
+  color: #8ee8f1;
+  box-shadow: inset 0 0 0 1px #69ddeb2a;
+}
+.unit-switch button:hover {
+  color: #fff;
+}
+.refresh-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #b2c3d1;
+  border: 1px solid #354451;
+  background: #18222c;
+  padding: 10px 12px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+.refresh-button svg {
+  width: 14px;
+  height: 14px;
+}
+.refresh-button:hover {
+  border-color: #6bdfed88;
+  background: #213442;
+  color: #baf5ff;
+}
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+}
+.temperature-card,
+.humidity-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 280px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 18px 22px 0;
+  background: linear-gradient(145deg, #151e28, #10171f);
+}
+.temperature-card:before,
+.humidity-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--orange), transparent 70%);
+  opacity: 0.6;
+}
+.humidity-card:before {
+  background: linear-gradient(90deg, var(--cyan), transparent 70%);
+}
+.card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.metric-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.metric-label svg {
+  width: 16px;
+  height: 16px;
+  color: var(--orange);
+}
+.humidity-card .metric-label svg {
+  color: var(--cyan);
+}
+.metric-code {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #7c8fa3;
+}
+.temperature-content {
+  position: relative;
+  z-index: 2;
+  margin-top: 28px;
+}
+.temperature-content .eyebrow {
+  font-size: 8px;
+  color: #b4a48e;
+  letter-spacing: 1.5px;
+}
+.temperature-reading {
+  display: flex;
+  align-items: flex-start;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 98px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  color: #ffd1a8;
+  text-shadow: 0 0 32px #ffb57715;
+}
+.temperature-unit {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  margin: 13px 0 0 10px;
+  letter-spacing: -1px;
+  color: #cb9b76;
+}
+.reading-caption {
+  position: relative;
+  z-index: 2;
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  color: #8d9cac;
+}
+.instrument-art {
+  position: absolute;
+  width: 172px;
+  height: 172px;
+  right: 22px;
+  top: 65px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.instrument-ring {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #bc8d5730;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #b1855d66 0deg 1deg,
+    transparent 1deg 15deg
+  );
+  mask: radial-gradient(transparent 63%, #000 64%, #000 68%, transparent 69%);
+  -webkit-mask: radial-gradient(
+    transparent 63%,
+    #000 64%,
+    #000 68%,
+    transparent 69%
+  );
+}
+.instrument-art:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #bc8d5720;
+  border-radius: 50%;
+}
+.instrument-art:after {
+  content: "";
+  position: absolute;
+  inset: 29px;
+  border: 1px dashed #bc8d5740;
+  border-radius: 50%;
+}
+.instrument-core {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 45px;
+  border-radius: 50%;
+  background: radial-gradient(#ffb5770c, transparent);
+  color: #e4ad74;
+}
+.instrument-core svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1;
+}
+.crosshair {
+  position: absolute;
+  background: #bc8d5720;
+}
+.horizontal {
+  left: -12px;
+  right: -12px;
+  top: 50%;
+  height: 1px;
+}
+.vertical {
+  top: -12px;
+  bottom: -12px;
+  left: 50%;
+  width: 1px;
+}
+.card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  z-index: 2;
+  margin-top: 22px;
+  padding: 11px 0;
+  border-top: 1px solid #29333d;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  color: #a2adba;
+}
+.channel-mark {
+  height: 5px;
+  width: 5px;
+  border: 1px solid var(--orange);
+}
+.channel-type {
+  margin-left: auto;
+  color: #8797a6;
+  font-size: 7px;
+}
+.humidity-card .channel-mark {
+  border-color: var(--cyan);
+}
+.humidity-reading {
+  display: flex;
+  align-items: flex-start;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 86px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-top: 24px;
+  color: #a6eaf3;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 25px #6bdfed12;
+}
+.humidity-reading > span + span {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  line-height: 1.1;
+  margin: 10px 0 0 9px;
+  color: #78aebd;
+}
+.rh-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 7px;
+}
+.humidity-scale {
+  position: relative;
+  height: 5px;
+  margin-top: 22px;
+  background: linear-gradient(90deg, #244551, #3c7787, #6bdfed);
+  border-radius: 1px;
+}
+.humidity-scale:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(5% - 2px),
+    #10171f calc(5% - 2px),
+    #10171f 5%
+  );
+}
+.humidity-scale > span {
+  position: absolute;
+  top: -4px;
+  height: 13px;
+  width: 2px;
+  background: #e2fbff;
+  box-shadow: 0 0 7px #6bdfed;
+  transform: translateX(-50%);
+}
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: #899bac;
+  margin-top: 7px;
+}
+.humidity-card .card-bottom {
+  margin-top: 15px;
+}
+.station-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #111a23;
+  margin-top: 12px;
+  padding: 15px 19px;
+}
+.station-summary {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.station-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #2b414d;
+  background: #182831;
+  border-radius: 4px;
+  color: var(--cyan);
+}
+.station-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.station-summary .eyebrow,
+.detail-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #879bad;
+  margin: 0 0 6px;
+}
+h2 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.station-detail p {
+  font-family: var(--mono);
+  font-size: 10px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.station-detail .detail-label {
+  font-size: 8px;
+  margin-bottom: 6px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 8px;
+}
+.reading-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #70d7c62b;
+  border-radius: 3px;
+  background: #70d7c608;
+  padding: 7px 9px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #9bddce;
+  white-space: nowrap;
+}
+.reading-status .small-dot {
+  background: #78ddbe;
+  box-shadow: 0 0 8px #78ddbe33;
+}
+.reading-status.waiting {
+  color: #d7b988;
+  border-color: #d7b98833;
+  background: #d7b98808;
+}
+.waiting .small-dot {
+  background: #d7b988;
+  box-shadow: none;
+}
+.console-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 0;
+}
+.update-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.6;
+  color: #91a6b5;
+}
+.update-line .small-dot {
+  width: 4px;
+  height: 4px;
+}
+.console-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: #7a8e9e;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+.about {
+  border-top: 1px solid #22303d;
+  font-size: 10px;
+  color: #9cacba;
+}
+.about summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 12px 0;
+}
+.about summary::-webkit-details-marker {
+  display: none;
+}
+.about summary span {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--cyan);
+}
+.about[open] summary span {
+  transform: rotate(45deg);
+}
+.about p {
+  max-width: 650px;
+  margin: 0 0 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 13px 24px;
+  background: #101820;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #849bad;
+}
+.footer-cross {
+  color: var(--cyan);
+  margin-right: 8px;
+  font-size: 13px;
+}
+.footer-divider {
+  margin: 0 8px;
+  color: #455768;
+}
+@media (max-width: 1000px) {
+  .instrument-art {
+    width: 130px;
+    height: 130px;
+    right: 14px;
+    top: 85px;
+    opacity: 0.5;
+  }
+  .instrument-core {
+    inset: 35px;
+  }
+  .instrument-art:after {
+    inset: 23px;
+  }
+  .instrument-core svg {
+    width: 28px;
+    height: 28px;
+  }
+  .temperature-reading {
+    font-size: 90px;
+  }
+  .station-panel {
+    gap: 12px;
+  }
+  .console-label {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    padding: 16px;
+  }
+  .site-header {
+    padding: 0 18px;
+    height: 58px;
+    gap: 10px;
+  }
+  .header-caption {
+    display: none;
+  }
+  main {
+    padding: 18px 18px 0;
+  }
+  .temperature-card,
+  .humidity-card {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .instrument-art {
+    display: none;
+  }
+  .station-panel {
+    flex-wrap: wrap;
+    gap: 18px 24px;
+  }
+  .station-summary {
+    min-width: 115px;
+  }
+  .reading-status {
+    margin-left: auto;
+  }
+  .interval-detail {
+    margin-left: auto;
+  }
+  .metric-code {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+  .temperature-reading {
+    font-size: 85px;
+  }
+  .humidity-reading {
+    font-size: 78px;
+  }
+  .channel-type {
+    display: none;
+  }
+  footer {
+    padding: 12px 18px;
+    font-size: 7px;
+  }
+}
+@media (max-width: 500px) {
+  body {
+    padding: 8px;
+    background-size:
+      auto,
+      24px 24px,
+      24px 24px,
+      auto;
+  }
+  .shell {
+    border-radius: 7px;
+  }
+  .site-header {
+    padding: 0 14px;
+    height: 52px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand-icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 7px;
+  }
+  .brand-dot {
+    display: none;
+  }
+  .station-badge {
+    font-size: 8px;
+    letter-spacing: 0;
+    gap: 5px;
+  }
+  .badge-divider {
+    margin: 0;
+  }
+  main {
+    padding: 14px 12px 0;
+  }
+  .page-heading {
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .view-title {
+    gap: 8px;
+  }
+  .view-index {
+    padding: 10px 8px;
+    font-size: 9px;
+  }
+  .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+  h1 {
+    font-size: 17px;
+  }
+  .heading-actions {
+    gap: 6px;
+  }
+  .unit-switch button {
+    padding: 8px;
+    font-size: 10px;
+  }
+  .refresh-button {
+    padding: 10px;
+  }
+  .refresh-button span {
+    display: none;
+  }
+  .dashboard {
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .temperature-card,
+  .humidity-card {
+    padding: 12px 12px 0;
+    min-height: 235px;
+  }
+  .metric-label {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .metric-label svg {
+    width: 13px;
+    height: 13px;
+  }
+  .metric-code {
+    display: none;
+  }
+  .temperature-content {
+    margin-top: 25px;
+  }
+  .temperature-content .eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+  .temperature-reading {
+    font-size: 64px;
+    letter-spacing: -1px;
+  }
+  .temperature-unit {
+    font-size: 17px;
+    margin: 10px 0 0 4px;
+  }
+  .humidity-reading {
+    font-size: 64px;
+    margin-top: 37px;
+  }
+  .humidity-reading > span + span {
+    font-size: 17px;
+    margin-left: 4px;
+  }
+  .rh-label {
+    font-size: 7px;
+    margin-top: 5px;
+  }
+  .reading-caption {
+    font-size: 8px;
+    line-height: 1.5;
+    min-height: 24px;
+    margin-top: 7px;
+  }
+  .humidity-scale {
+    margin-top: 10px;
+    height: 4px;
+  }
+  .scale-labels {
+    font-size: 6px;
+    margin-top: 7px;
+  }
+  .scale-labels span:nth-child(2),
+  .scale-labels span:nth-child(4) {
+    display: none;
+  }
+  .card-bottom {
+    font-size: 6px;
+    margin-top: 12px;
+    padding: 10px 0;
+    letter-spacing: 0.6px;
+  }
+  .humidity-card .card-bottom {
+    margin-top: 12px;
+  }
+  .station-panel {
+    padding: 13px;
+    margin-top: 8px;
+    gap: 16px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .station-summary {
+    min-width: 0;
+    gap: 8px;
+  }
+  .station-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .station-summary .eyebrow,
+  .station-detail .detail-label {
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+  .station-detail p {
+    font-size: 9px;
+  }
+  .station-detail:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .interval-detail {
+    margin: 0;
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    align-self: start;
+    background: #111a23;
+    padding-left: 6px;
+  }
+  .station-detail:nth-child(2) p:last-child {
+    max-width: 175px;
+  }
+  .reading-status {
+    font-size: 7px;
+    padding: 7px;
+    gap: 5px;
+  }
+  .console-bottom {
+    padding: 12px 0;
+  }
+  .update-line {
+    font-size: 8px;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .update-line .small-dot {
+    margin-top: 5px;
+  }
+  .about summary {
+    font-size: 9px;
+    padding: 10px 0;
+  }
+  footer {
+    padding: 10px 12px;
+    font-size: 6px;
+    letter-spacing: 0.6px;
+    gap: 10px;
+  }
+  .footer-divider {
+    margin: 0 3px;
+  }
+  .footer-cross {
+    margin-right: 4px;
+  }
+  .footer-cross {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .temperature-card,
+  .humidity-card {
+    min-height: 220px;
+  }
+  .temperature-reading,
+  .humidity-reading {
+    font-size: 74px;
+  }
+  .temperature-content {
+    margin-top: 18px;
+  }
+  .humidity-reading {
+    margin-top: 18px;
+  }
+  .temperature-content .eyebrow {
+    font-size: 8px;
+  }
+  .instrument-art {
+    display: block;
+    width: 115px;
+    height: 115px;
+    top: 55px;
+    right: 14px;
+    opacity: 0.35;
+  }
+  .metric-code {
+    display: block;
+  }
+  .card-bottom {
+    margin-top: 15px;
+  }
+  .humidity-scale {
+    margin-top: 8px;
+  }
+  .humidity-card .card-bottom {
+    margin-top: 10px;
+  }
+  .heading-actions {
+    margin-left: auto;
+  }
+  .station-badge {
+    font-size: 7px;
+  }
+  .station-badge .badge-divider {
+    display: none;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .station-detail:nth-child(2) p:last-child {
+    font-size: 8px;
+  }
+  footer > span:last-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
