@@ -3,7 +3,7 @@
 
 import argparse
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 STATION = 2147483647
@@ -23,7 +23,19 @@ def smoke_test(base_url, timeout=180):
                 if response.status != 200 or not all(
                         value in page for value in ('72.5', '48.0', str(STATION))):
                     raise ValueError('Station page is missing the uploaded readings')
-            print('Smoke test passed: ingestion and rendered readings at ' + base_url, flush=True)
+            with urlopen(base_url + '/admin', timeout=20) as response:
+                page = response.read().decode()
+                if ('/login' not in response.url or 'name="password"' not in page
+                        or 'name="_csrf"' not in page):
+                    raise ValueError('Private dashboard must redirect to the sign-in form')
+            try:
+                with urlopen(base_url + '/api/admin/overview', timeout=20):
+                    raise ValueError('Admin API is accessible without authentication')
+            except HTTPError as error:
+                if error.code != 401:
+                    raise
+            print('Smoke test passed: ingestion, readings, and private dashboard access at '
+                  + base_url, flush=True)
             return
         except (URLError, OSError, ValueError) as error:
             if time.monotonic() >= deadline:

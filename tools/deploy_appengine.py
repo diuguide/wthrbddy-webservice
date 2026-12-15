@@ -35,6 +35,19 @@ def traffic(project):
     return service['split']['allocations']
 
 
+def admin_settings(project):
+    """Load only a password hash; neither plaintext nor secrets enter source control."""
+    settings = json.loads(gcloud('secrets', 'versions', 'access', 'latest',
+                                '--secret=wthrbddy-admin-login', '--project=' + project,
+                                capture=True))
+    if (not isinstance(settings, dict)
+            or not re.fullmatch(r'[A-Za-z0-9_.@-]{1,64}', settings.get('username', ''))
+            or not re.fullmatch(r'\$2[aby]\$(?:10|11|12|13|14)\$[./A-Za-z0-9]{53}',
+                                settings.get('password_hash', ''))):
+        raise ValueError('Admin login secret must contain a username and BCrypt password_hash')
+    return settings
+
+
 def deploy(args):
     if not re.fullmatch(r'[0-9a-f]{40}', args.commit):
         raise ValueError('A full commit SHA is required; set COMMIT_SHA for manual builds')
@@ -43,7 +56,16 @@ def deploy(args):
     version = 'g-%s-%s' % (args.commit[:12], args.build_id[:8])
     staged = Path('target/appengine')
     staged.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile('app.yaml', staged / 'app.yaml')
+    settings = admin_settings(args.project)
+    source_yaml = Path('app.yaml').read_text()
+    if re.search(r'^env_variables:', source_yaml, flags=re.MULTILINE):
+        raise ValueError('Merge deployment settings with app.yaml env_variables before deploying')
+    # JSON strings are valid YAML scalars. Values never appear in logs or rollback records.
+    environment = {'WEATHERBUDDY_ADMIN_USERNAME': settings['username'],
+                   'WEATHERBUDDY_ADMIN_PASSWORD_HASH': settings['password_hash'],
+                   'SERVER_SERVLET_SESSION_COOKIE_SECURE': 'true'}
+    (staged / 'app.yaml').write_text(source_yaml.rstrip() + '\nenv_variables:\n' + ''.join(
+        '  %s: %s\n' % (key, json.dumps(value)) for key, value in environment.items()))
     shutil.copyfile('target/weatherBuddy-0.0.1-SNAPSHOT.jar', staged / 'app.jar')
     previous = traffic(args.project)
     hostname = gcloud('app', 'describe', '--project=' + args.project,

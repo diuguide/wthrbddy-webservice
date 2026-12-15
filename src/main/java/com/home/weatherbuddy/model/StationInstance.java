@@ -19,7 +19,7 @@ public class StationInstance {
         this.temp = temp;
         this.humidity = humidity;
         this.stationId = stationId;
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = LocalDateTime.now(java.time.ZoneOffset.UTC);
     }
 
     public Double getTemp() {
