@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1119" />
+    <title>Sign in · WeatherBuddy</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="login-body">
+    <main class="login-layout">
+      <a class="brand" href="/login"
+        ><span class="brand-mark" aria-hidden="true">w</span>weather<span
+          >buddy</span
+        ></a
+      >
+      <section class="login-card">
+        <span class="eyebrow">PRIVATE SYSTEM CONSOLE</span>
+        <h1>A clear view of<br />your environment.</h1>
+        <p class="muted">
+          Sign in to monitor your stations, compare readings, and check system
+          health.
+        </p>
+        <p class="form-message error" th:if="${param.error}" role="alert">
+          Sign-in failed. Check your username and password.
+        </p>
+        <p class="form-message" th:if="${param.logout}" role="status">
+          You have been signed out.
+        </p>
+        <form th:action="@{/login}" method="post">
+          <label for="username">Username</label
+          ><input
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+            autofocus
+          />
+          <label for="password">Password</label
+          ><input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="primary-button" type="submit">
+            Sign in to dashboard
+          </button>
+        </form>
+        <p class="login-note">
+          Authorized access · WeatherBuddy administration
+        </p>
+      </section>
+      <p class="login-footer">Four stations. One place to stay informed.</p>
+    </main>
+  </body>
+</html>

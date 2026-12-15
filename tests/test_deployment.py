@@ -30,11 +30,14 @@ class DeploymentTests(unittest.TestCase):
             artifact_bucket='test-artifacts', promote='true',
         )
         self.cloud = Mock(return_value='test-project.ue.r.appspot.com\n')
+        self.settings = Mock(return_value={'username': 'admin',
+                                          'password_hash': '$2b$12$' + 'a' * 53})
         self.smoke = Mock()
         self.traffic = Mock(return_value={'previous': 1.0})
         self.main = Mock(return_value=self.args.commit)
         patches = patch.multiple(deployment, gcloud=self.cloud, smoke_test=self.smoke,
-                                 traffic=self.traffic, current_main=self.main)
+                                 traffic=self.traffic, current_main=self.main,
+                                 admin_settings=self.settings)
         patches.start()
         self.addCleanup(patches.stop)
 
@@ -88,6 +91,20 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'commit SHA'):
             deployment.deploy(self.args)
         self.cloud.assert_not_called()
+
+    def test_missing_login_secret_stops_deployment_before_traffic_changes(self):
+        self.settings.side_effect = ValueError('Missing admin secret')
+        with self.assertRaises(ValueError):
+            deployment.deploy(self.args)
+        self.cloud.assert_not_called()
+        self.assertFalse(self.promoted())
+
+    def test_only_password_hash_is_staged_and_not_in_rollback_metadata(self):
+        deployment.deploy(self.args)
+        staged = Path('target/appengine/app.yaml').read_text()
+        self.assertIn('WEATHERBUDDY_ADMIN_PASSWORD_HASH', staged)
+        self.assertIn('SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"', staged)
+        self.assertNotIn('password_hash', Path('target/deployment.json').read_text())
 
 
 if __name__ == '__main__':

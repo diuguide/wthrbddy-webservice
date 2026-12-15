@@ -74,6 +74,56 @@ smoke-tests the new version before promoting it. For a manual preview build,
 use the command in [the pipeline guide](docs/pipeline.md); it includes the
 required commit identifier, deployment account and promotion override.
 
-Station measurements currently live in instance memory. Deploying/restarting
-resets them; readings reappear when the station sends another update. Multiple
-instances do not share measurements. Durable storage is a separate backend change.
+Station measurements, dashboard history, and login sessions live in instance
+memory. The service is limited to one App Engine instance so all requests see
+the same readings. Deploying/restarting resets them; readings reappear when the
+station sends another update. Durable storage is a separate backend change.
+
+## Private system dashboard
+
+Open **https://intense-idea-281222.ue.r.appspot.com/admin** and sign in with the
+admin credentials supplied separately. The root URL also leads to the dashboard.
+Public station pages link to it through **All stations**.
+
+The dashboard includes all four stations, actual readings, last received time,
+reporting status, temperature/humidity comparison charts, configured sensor and
+button wiring, service uptime, and deployed version. It refreshes every ten
+seconds. Use the Fahrenheit/Celsius switch, chart measurement and time-window
+controls, or click a station in the legend to hide/show it. A station name opens
+its existing public reading page.
+
+- **Reporting:** received within 15 seconds.
+- **Delayed:** received 15–60 seconds ago.
+- **Stale:** no new reading for more than 60 seconds.
+- **Waiting:** no reading received since the service started.
+
+Status describes upload freshness, not a direct test of the sensor or Wi-Fi.
+Averages include only currently reporting stations. History is bounded to one
+hour and 720 samples per station; it resets on restart. The inventory records
+known hardware, rather than firmware telemetry. Stations 1–2 use DHT22, 3–4 use
+HDC1080, and station 4's button uses GP14 (physical 19 to 18 ground).
+
+Both `/admin` and `/api/admin/overview` require the ADMIN role. Sign-in and logout
+use CSRF protection, sessions expire after 30 minutes of inactivity, and production
+cookies require HTTPS and are HttpOnly/SameSite=Lax. There is no default password.
+The existing `/inbound/...` and `/station/...` endpoints retain their public access
+for compatibility with the installed stations. No remote reset or configuration
+controls are exposed by this dashboard.
+
+### Admin credentials and rotation
+
+Secret Manager secret `wthrbddy-admin-login` holds JSON with `username` and a
+BCrypt `password_hash`. The deployment account has access to this secret only;
+PR builds do not need it. Deployment stages the hash in App Engine's environment,
+never in tracked source or rollback metadata. The plaintext password is not
+stored in Google Cloud or the repository.
+
+To change the login, install Python's `bcrypt` in a local virtual environment and
+run `python tools/set_admin_password.py --username admin`. The script prompts for
+the password without echoing it and uploads only the hash. Then deploy a fresh
+version using the pipeline; existing versions retain the previous hash, so
+rolling back code also restores that version's login settings.
+
+For local development, set `WEATHERBUDDY_ADMIN_USERNAME` and
+`WEATHERBUDDY_ADMIN_PASSWORD_HASH` in your process environment before starting
+Spring Boot. Without a hash, the public pages work but nobody can sign in.

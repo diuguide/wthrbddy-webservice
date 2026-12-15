@@ -32,7 +32,9 @@ The verified executable JAR is staged with `app.yaml` in `target/appengine/`.
 Each deployment creates a unique version named `g-COMMIT_PREFIX-BUILD_PREFIX`
 using `--no-promote --no-stop-previous-version`. The smoke test uploads a reading
 for reserved station ID `2147483647` to that version's URL and verifies the HTML
-contains its readings. Do not assign this ID to a real device.
+contains its readings. It also checks that the dashboard redirects to sign-in
+and its JSON API returns HTTP 401 without authentication. Do not assign this ID
+to a real device.
 
 Only a successful smoke test allows promotion. Immediately before promotion,
 the script checks that the built commit is still `main` and that traffic hasn't
@@ -78,6 +80,23 @@ Do not redeploy an old version ID. A fresh build creates a new ID, preserving
 the previous version for rollback. Old App Engine versions require occasional
 manual cleanup; retain the current and rollback versions.
 
-Measurements currently live in instance memory. Deploys/restarts reset them and
-multiple instances don't share them. Rollback restores code and traffic, not
-measurements; real readings return when the station uploads again.
+Measurements, recent history, and admin sessions live in instance memory.
+`app.yaml` limits the service to one instance. Deploys/restarts reset these;
+real readings return when the stations upload again. Rollback restores code and
+traffic, not measurements.
+
+## Dashboard login provisioning
+
+Before deployment, enable Secret Manager and create `wthrbddy-admin-login` with
+JSON fields `username` and `password_hash` (BCrypt, cost 10–14). Grant
+`roles/secretmanager.secretAccessor` on that secret to
+`wthrbddy-deploy@intense-idea-281222.iam.gserviceaccount.com`. No plaintext password
+or service-account key is needed in the repository or Cloud Build substitutions.
+The deploy script fails before deployment if it cannot load valid login settings.
+It appends the username/hash and secure-cookie setting to the staged `app.yaml`.
+
+Use `tools/set_admin_password.py` to rotate the password hash, then redeploy.
+The generated staging YAML contains the hash and must stay under ignored `target/`.
+Existing versions keep their prior settings. PR CI never reads the production
+secret. Tests exercise successful/failed login, CSRF, logout, role checks,
+unauthenticated API denial, station compatibility, and bounded history.
